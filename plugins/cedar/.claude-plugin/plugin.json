@@ -1,0 +1,22 @@
+{
+  "name": "cedar",
+  "displayName": "Cedar",
+  "version": "0.1.0",
+  "description": "Work with your Cedar business from your AI assistant: track transactions and your balance, get FX quotes, confirm quotes and deposits, cancel transactions, approve payment requests, get payment confirmations, and manage contacts, payout accounts and rate alerts. Connects to Cedar with your own login; the assistant can only do what your role in the business allows.",
+  "author": {
+    "name": "Cedar",
+    "url": "https://www.cedar.money"
+  },
+  "homepage": "https://github.com/cedar-fintech/cedar-public-ai",
+  "repository": "https://github.com/cedar-fintech/cedar-public-ai",
+  "license": "MIT",
+  "keywords": [
+    "cedar",
+    "payments",
+    "cross-border-payments",
+    "fx",
+    "invoices",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://www.cedar.money/cedarlegal/privacy-policy"
+}

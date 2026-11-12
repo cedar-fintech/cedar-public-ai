@@ -1,0 +1,20 @@
+{
+  "name": "cedar-public-ai",
+  "description": "Cedar's public plugin: connect your AI assistant to your Cedar account and work with your business by chatting with it.",
+  "owner": {
+    "name": "Cedar",
+    "url": "https://github.com/cedar-fintech/cedar-public-ai"
+  },
+  "metadata": {
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "cedar",
+      "source": "./plugins/cedar",
+      "version": "0.1.0",
+      "category": "finance",
+      "tags": ["cedar", "payments", "cross-border", "fx", "mcp"]
+    }
+  ]
+}

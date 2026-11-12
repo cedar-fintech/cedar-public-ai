@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cedar": {
+      "type": "http",
+      "url": "https://fe-server.service.cedar.money/mcp/api/v2/User"
+    }
+  }
+}
