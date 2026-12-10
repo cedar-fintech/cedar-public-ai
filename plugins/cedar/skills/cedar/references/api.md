@@ -109,7 +109,8 @@ row's `businessRequest` is the transaction. Use the transaction id for `init`, `
 
 ## Currencies
 
-`crud_search Currency`, filter `isActive Equal true`. Each currency has `id`, `name`, `symbol`,
+`crud_search Currency` with no `isActive` filter: Currency has no such field, and filtering on it
+fails the whole search. Each currency has `id`, `name`, `symbol`,
 `decimalPlaces`, `currencyType` (`FIAT` or `CRYPTO`), `lastRate`, and `featureFunctions`, which say
 where it can be used:
 

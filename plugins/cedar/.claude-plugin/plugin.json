@@ -1,7 +1,7 @@
 {
   "name": "cedar",
   "displayName": "Cedar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Work with your Cedar business from your AI assistant: track transactions and your balance, get FX quotes, confirm quotes and deposits, cancel transactions, approve payment requests, get payment confirmations, and manage contacts, payout accounts and rate alerts. Connects to Cedar with your own login; the assistant can only do what your role in the business allows.",
   "author": {
     "name": "Cedar",
