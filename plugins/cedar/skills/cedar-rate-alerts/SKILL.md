@@ -5,13 +5,14 @@ description: Create, list, edit, pause, resume or delete Cedar Rate Alerts, whic
 
 # Rate Alerts
 
-Available from Cedar MCP 1.13.0. Follow the `cedar` skill first.
+Available from Cedar MCP 1.8.0; the rate suggestion from Cedar MCP 1.13.1. Follow the `cedar` skill
+first.
 
 Viewing works for every role. Creating, editing and deleting needs the USER or ADMIN role.
 
 Rate Alerts are **personal**: they belong to the user in this business, not to the whole business.
-Use the membership id from `whoami` (the `id` of the `businessRels[]` entry for the connected
-business, here called `M`).
+To list them, use the membership id from `whoami` (the `id` of the `businessRels[]` entry for the
+connected business, here called `M`). Creating one puts it on that membership by itself.
 
 ## List
 
@@ -30,14 +31,15 @@ business, here called `M`).
 2. Suggest a value from the current rate: `get_quote` (type `ONRAMP_OFFRAMP`, a typical amount)
    gives the Service Rate. "Today's rate is about 1,540. Alert you at 1,600 or above?"
 3. Confirm, then:
-   `crud_create RateAlert {userBusinessRelId: M, fromCurrencyId, toCurrencyId, type: "RATE", operation: "UP", value: 1600, viaEmail: true, viaWhatsapp: false, active: true}`.
+   `crud_create RateAlert {fromCurrencyId, toCurrencyId, type: "RATE", operation: "UP", value: 1600, viaEmail: true, viaWhatsapp: false, active: true}`.
+   Don't send the membership: Cedar uses the user's own in the connected business.
 4. There can be at most 10 alerts. When the limit is reached: "Maximum alerts limit reached. If you
    want to add a new alert, please delete an existing one." Offer to list them.
 
 ## Edit, pause, resume
 
 `crud_update RateAlert <id> {...}` with only what changes, e.g. `{"active": false}` to pause,
-`{"value": 1650}` to change the value. Always include `userBusinessRelId: M`.
+`{"value": 1650}` to change the value. An alert can't be moved to another member.
 
 ## Delete
 

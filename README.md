@@ -110,9 +110,10 @@ On Windows, download `scripts/install.ps1` and run `.\install.ps1 -SkillsDir <fo
 | `cedar-payout-accounts` | List, edit or archive your own Payout Accounts |
 
 Some things stay in the Cedar app: signing in and security, business verification and documents,
-team members, creating or switching a business, and anything that needs a file upload (for example,
-attaching an invoice to a new Send or Collect, or adding a new bank account). The assistant tells you
-when you need the app.
+team members, and creating or switching a business. Attaching a file (the invoice for a new Send or
+Collect, the sample invoice for a new bank account, a receipt as proof of deposit) works only when
+your assistant can read the file and run commands, such as Claude Code; otherwise you attach it in
+the app. The assistant tells you when you need the app.
 
 ## Safety
 
@@ -133,7 +134,12 @@ plugins/cedar/skills/cedar/references/   # glossary, statuses, errors, API notes
 scripts/install.sh, scripts/install.ps1
 ```
 
-Each skill states the Cedar MCP version it needs ("Available from Cedar MCP X.Y.Z"). The names in
+Each skill states the Cedar MCP version it needs ("Available from Cedar MCP X.Y.Z"), and
+`references/api.md` gives the version of every tool, entity and action the skills use. The version
+is the cedar-server release that added or last changed the item (cedar-server's
+`src/test/resources/mcp/mcp-surface.txt`, the `[fe]` rows). At runtime the `cedar` skill reads the
+environment's version from `whoami` (`cedarMcpVersion`) or `ping`, and treats anything newer as not
+deployed there yet. When cedar-server changes an `[fe]` item, update the version here. The names in
 `references/glossary.md` and `references/statuses.md` follow the Cedar app and are refreshed when the
 app's labels change.
 

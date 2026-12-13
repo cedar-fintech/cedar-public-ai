@@ -29,11 +29,32 @@ Call `whoami` once, before anything else. From its result:
   - `business.kycStatus`: only `VALID` means the business is approved for transactions
   - `business.featureFlags`: `SEND_CRYPTO` allows paying a Send with crypto
 - `tools`: the tools this connection may call.
+- `cedarMcpVersion`: the Cedar MCP version this environment serves (see "Cedar MCP version" below).
 
 Greet the user with their business name when it helps ("Working in **Acme Ltd**.").
 
 If `whoami` fails or returns no business, the connection needs to be set up again: tell the user to
 remove the Cedar connector from their assistant and add it again.
+
+If there is no `whoami` tool at all, the environment is older than Cedar MCP 1.13.0, which these
+skills need. Call `ping` to confirm the version and tell the user: "This Cedar connection doesn't
+support the assistant features yet. Please try again later or contact Cedar support."
+
+### Cedar MCP version
+
+Each tool, action and entity on the Cedar connector carries the Cedar server release that added or
+last changed it. `whoami` reports the highest one the environment serves as `cedarMcpVersion`, and
+`ping` reports it too: `pong (Cedar MCP 1.26.0)`. A plain `pong` means a server from before
+versioning (1.0.0).
+
+Every skill and `references/api.md` says "available from Cedar MCP X.Y.Z" for what it uses. If the
+environment reports less, that thing **isn't deployed there yet**. Don't call it, and don't treat
+its absence as a missing permission or a role problem. Say in plain words that it isn't available
+yet, and offer the Cedar app instead. A tool missing from `whoami.tools` while the version is high
+enough is the role (see 4).
+
+The session's tool list and `crud_entity_list` are authoritative: if they disagree with these skills,
+trust them, and check field names with `crud_entity_list` before you use one you're unsure of.
 
 ## 2. Work only on the connected business
 
@@ -133,8 +154,10 @@ Say so plainly and name the place in the app:
 - joining another business through a payment link
 - reminding a payer about a Collect request ("Resend Request")
 - editing a contact's details ("Please contact support to update contact details.")
-- anything that needs a file: the invoice for a new Send or Collect, a new bank account (it needs a
-  sample invoice), and a document as proof of deposit
+- anything that needs a file, when you can't upload it: before Cedar MCP 1.26.0, or when you don't
+  have the file or can't run a command to send it (see `references/api.md`, Attaching a file). That
+  covers the invoice for a new Send or Collect, a new bank account (it needs a sample invoice), and a
+  document as proof of deposit
 
 ## Which skill for what
 
@@ -157,4 +180,5 @@ Say so plainly and name the place in the app:
 - `references/glossary.md`: the app's names for everything
 - `references/statuses.md`: transaction statuses and the next step on each side
 - `references/errors.md`: recognizing server messages and what to tell the user
-- `references/api.md`: how to call the Cedar tools (filters, amounts, lookups, business hours, limits)
+- `references/api.md`: how to call the Cedar tools (filters, amounts, lookups, business hours, limits,
+  attaching a file), with the Cedar MCP version each tool, entity and action needs

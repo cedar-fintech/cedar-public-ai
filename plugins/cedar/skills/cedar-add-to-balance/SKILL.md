@@ -5,8 +5,8 @@ description: Add money to the Cedar business's USD Balance (Add to Balance, also
 
 # Add to Balance
 
-Available from Cedar MCP 1.8.0; the quote preview from Cedar MCP 1.13.1. Follow the `cedar` skill
-first.
+Available from Cedar MCP 1.8.0; business hours from 1.12.0, the limits from 1.13.0 and the quote
+preview from Cedar MCP 1.13.1. Follow the `cedar` skill first.
 
 Needs the USER or ADMIN role.
 
@@ -34,8 +34,9 @@ There's **no invoice** for Add to Balance.
 
 ## 4. Create
 
-`crud_create BalanceDepositRequest {businessId: B, toAmount: "10000.00", fromCurrencyId, toCurrencyId: <USD>}`.
-Note the field is `businessId` here. **Don't call `init`**: Cedar starts it after review.
+`crud_create BalanceDepositRequest {toAmount: "10000.00", fromCurrencyId, toCurrencyId: <USD>}`.
+Don't send the business: Cedar uses the connected one. **Don't call `init`**: Cedar starts it after
+review.
 
 Tell the user, in the app's words: "We're reviewing your request to add USD 10,000.00 to your
 balance. You'll receive a quote by email within minutes — approve it and we'll send deposit

@@ -5,8 +5,8 @@ description: Send money from a Cedar business to one of its contacts' Payout Acc
 
 # Send and Send from Balance
 
-Available from Cedar MCP 1.13.0. Attaching a new invoice needs file upload, which the Cedar
-connector doesn't offer yet (see "The invoice"). Follow the `cedar` skill first.
+Available from Cedar MCP 1.13.0; attaching a new invoice from Cedar MCP 1.26.0 (see "The
+invoice"). Follow the `cedar` skill first.
 
 Needs the USER or ADMIN role.
 
@@ -54,14 +54,15 @@ Every Send needs an **invoice** for that Payout Account: Cedar reviews it before
 - **Resend Transaction** (the user is redoing a Canceled or Expired Send): reuse the old
   transaction's invoice (`invoice.id` on the old Send row). It's already attached, so no file is
   needed. It must be for the same Payout Account.
-- **A new Send** needs the invoice file. If `whoami.tools` has a file upload tool, use it as
-  described there to attach the file to a new invoice. Otherwise say: "To send, Cedar needs the
-  invoice for this payment, and I can't upload files yet. You can submit it in the Cedar app under
-  Send — everything else is ready:" and list the details you collected, so the user can copy them.
+- **A new Send** needs the invoice file. You can attach it when the environment is Cedar MCP 1.26.0
+  or later, you have the file, and you can run a command (`references/api.md`, Attaching a file).
+  Otherwise say: "To send, Cedar needs the invoice for this payment, and I can't upload it from
+  here. You can submit it in the Cedar app under Send — everything else is ready:" and list the
+  details you collected, so the user can copy them.
 
-To create a new invoice (when a file can be attached):
-`crud_create BusinessInvoice {creatorBusinessId: B, businessExternalAccountId: <account>, amount: "0", invoiceNumber: ""}`,
-then attach the file to it.
+To create a new invoice (only once you know you can attach the file), as the app does:
+`crud_create BusinessInvoice {businessExternalAccountId: <account>, amount: "0", invoiceNumber: ""}`,
+then attach the file to its `attachments` and check it arrived before you create the Send.
 
 ## 4. Confirm
 
@@ -78,9 +79,10 @@ If paying with crypto, add: "Payments in crypto are final and can't be reversed.
 ## 5. Create and start
 
 1. Create:
-   - Send: `crud_create OnRampOffRampRequest {fromBusinessId: B, toBusinessContactId, toBusinessExternalAccountId, toAmount: "10000.00", fromCurrencyId, toCurrencyId: <the account's currency>, purpose, invoiceId}`
-   - Send from Balance: `crud_create BalancePayoutRequest {fromBusinessId: B, toBusinessContactId, toBusinessExternalAccountId, toAmount, fromCurrencyId: <USD>, toCurrencyId: <the account's currency>, purpose, invoiceId}`
-   Always send `toCurrencyId`, equal to the account's currency.
+   - Send: `crud_create OnRampOffRampRequest {toBusinessContactId, toBusinessExternalAccountId, toAmount: "10000.00", fromCurrencyId, toCurrencyId: <the account's currency>, purpose, invoiceId}`
+   - Send from Balance: `crud_create BalancePayoutRequest {toBusinessContactId, toBusinessExternalAccountId, toAmount, fromCurrencyId: <USD>, toCurrencyId: <the account's currency>, purpose, invoiceId}`
+   Always send `toCurrencyId`, equal to the account's currency. Don't send the business: Cedar uses
+   the connected one.
 2. Start it: `crud_action {"entityType":"BusinessRequest","action":"init","id":<businessRequest.id from the created row>}`.
 3. Tell the user, in the app's words: "Almost there — we're preparing your quote. Your details are
    received and under review. You'll get a quote by email within minutes — approve it promptly and

@@ -5,8 +5,8 @@ description: Ask another business to pay the user's Cedar business (Collect Paym
 
 # Collect Payment
 
-Available from Cedar MCP 1.13.0. Attaching a new invoice needs file upload, which the Cedar
-connector doesn't offer yet (see "The invoice"). Follow the `cedar` skill first.
+Available from Cedar MCP 1.13.0; attaching a new invoice from Cedar MCP 1.26.0 (see "The
+invoice"). Follow the `cedar` skill first.
 
 Needs the USER or ADMIN role.
 
@@ -41,10 +41,12 @@ Then check the limits (type `RECEIVE`) and business hours (`references/api.md`).
 
 - **Resend Transaction** of a Canceled or Expired Collect: reuse its invoice (`invoice.id` on the old
   Collect row). No file needed.
-- **A new Collect** needs the invoice file. If `whoami.tools` has a file upload tool, create the
-  invoice (`crud_create BusinessInvoice {creatorBusinessId: B, businessExternalAccountId, amount: "<Invoice Amount>", invoiceNumber}`)
-  and attach the file. Otherwise: "To collect, Cedar needs the invoice, and I can't upload files yet.
-  You can submit it in the Cedar app under Collect — here are the details:" and list them.
+- **A new Collect** needs the invoice file. When the environment is Cedar MCP 1.26.0 or later, you
+  have the file and you can run a command (`references/api.md`, Attaching a file), create the
+  invoice (`crud_create BusinessInvoice {businessExternalAccountId: <your account>, amount: "<Invoice Amount>", invoiceNumber}`),
+  attach the file to its `attachments` and check it arrived. Otherwise: "To collect, Cedar needs the
+  invoice, and I can't upload it from here. You can submit it in the Cedar app under Collect — here
+  are the details:" and list them.
 
 ## 4. Confirm
 
@@ -54,7 +56,8 @@ Then check the limits (type `RECEIVE`) and business hours (`references/api.md`).
 
 ## 5. Create, start, share the link
 
-1. `crud_create ReceiveRequest {fromBusinessId: B, toBusinessContactId, toBusinessExternalAccountId: <your account>, toAmount: "2000.00", toCurrencyId, purpose, invoiceId, message}`.
+1. `crud_create ReceiveRequest {toBusinessContactId, toBusinessExternalAccountId: <your account>, toAmount: "2000.00", toCurrencyId, purpose, invoiceId, message}`.
+   Don't send the business: Cedar uses the connected one.
 2. `crud_action {"entityType":"BusinessRequest","action":"init","id":<businessRequest.id>}`.
 3. Give the **payment link** (`deeplink.linkUrl` on the Collect row; `crud_show ReceiveRequest` if it
    wasn't in the result): "Share this link with Acme Ltd to initiate payment." Cedar also notifies

@@ -5,8 +5,9 @@ description: Move a Cedar transaction forward or stop it - Confirm Transaction (
 
 # Manage a transaction
 
-Confirm Transaction, Confirm Deposit, Cancel Transaction: available from Cedar MCP 1.10.0.
-Proof of deposit: available from Cedar MCP 1.13.0. Follow the `cedar` skill first.
+Cancel Transaction: available from Cedar MCP 1.8.0. Confirm Transaction, Confirm Deposit: from
+Cedar MCP 1.10.0. Proof of deposit: from Cedar MCP 1.13.0, with a document from 1.26.0. Follow the
+`cedar` skill first.
 
 Needs the USER or ADMIN role.
 
@@ -50,7 +51,9 @@ The user gives the **Confirmation Code** of their bank transfer (the bank's refe
 
 1. `crud_create DepositConfirmation {confirmationNumber: "<code>", businessRequestId: <id>}`.
 2. Several transfers? One proof per transfer.
-3. A document as proof (a bank receipt) can only be added in the Cedar app for now.
+3. **A document as proof** (a bank receipt): from Cedar MCP 1.26.0, when you have the file and can
+   run a command, attach it to the proof's `confirmationDocument` (`references/api.md`, Attaching a
+   file). Otherwise it's added in the Cedar app.
 
 ## Cancel Transaction
 

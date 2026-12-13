@@ -2,41 +2,66 @@
 
 Instructions for you, the assistant. Nothing here is shown to the user.
 
+"From" is the Cedar MCP version that added the item or last changed it (`whoami.cedarMcpVersion`,
+or `ping`). On an environment that reports less, the item isn't deployed there yet: don't call it
+(see the `cedar` skill, "Cedar MCP version"). Checked against cedar-server's MCP surface at Cedar MCP
+1.30.0.
+
 ## The tools
 
-| Tool | Use | Who |
-|---|---|---|
-| `whoami` | who the user is, the connected business, role, restrictions | everyone |
-| `get_server_time` | the current time (`epochMillis`), for business hours | everyone |
-| `get_quote` | a quote for an amount and a currency pair | everyone |
-| `crud_entity_list` | the fields an entity has, for search, create and update | everyone |
-| `crud_search`, `crud_show`, `crud_count` | read rows | everyone |
-| `crud_create`, `crud_update`, `crud_delete` | change rows | USER, ADMIN |
-| `crud_action` | run an action (confirm, cancel, start, business hours, share link, ...) | USER, ADMIN |
+| Tool | Use | Who | From |
+|---|---|---|---|
+| `ping` | health check, and the environment's Cedar MCP version | everyone | 1.1.0 |
+| `whoami` | who the user is, the connected business, role, restrictions, `cedarMcpVersion` | everyone | 1.13.0 |
+| `get_server_time` | the current time (`epochMillis`), for business hours | everyone | 1.8.0 |
+| `get_quote` | a quote for an amount and a currency pair | everyone | 1.13.1 |
+| `crud_entity_list` | the fields an entity has, for search, create and update, and its file fields | everyone | 1.8.0 |
+| `crud_search`, `crud_show`, `crud_count` | read rows | everyone | 1.8.0 |
+| `crud_aggregate` | totals and counts grouped by a field | everyone | 1.14.0 |
+| `crud_create`, `crud_update`, `crud_delete` | change rows | USER, ADMIN | 1.8.0 |
+| `crud_action` | run an action (confirm, cancel, start, business hours, share link, ...) | USER, ADMIN | 1.8.0 |
+| `create_media_file_upload_token`, `get_media_file_upload_token_status` | attach a file (see Attaching a file) | USER, ADMIN | 1.26.0 |
 
-A VIEWER has no `crud_action`, so a VIEWER can't check business hours or get a share link either.
+1.8.0 is when the Cedar connector for businesses opened; the generic tools are older. A VIEWER has
+no `crud_action`, so a VIEWER can't check business hours or get a share link either.
 
 ## Entities you use
 
-| Entity | App name | Operations |
+| Entity | App name | Operations | From |
+|---|---|---|---|
+| `BusinessRequest` | Transaction (any type) | search, show | 1.8.0 |
+| `OnRampOffRampRequest` | Send | search, show, create | 1.8.0 |
+| `BalancePayoutRequest` | Send from Balance | search, show, create | 1.8.0 |
+| `BalanceDepositRequest` | Add to Balance | search, show, create | 1.8.0 |
+| `ReceiveRequest` | Collect | search, show, create | 1.8.0 |
+| `BusinessInvoice` | Invoice | search, show, create; file field `attachments` | 1.8.0 |
+| `BusinessContact` | Contact | search, show, create, update (archive only) | 1.8.0 |
+| `BusinessExternalAccount` | Payout Account | search, show, create, update | 1.8.0 |
+| `BusinessBalance` | Balance | search, show | 1.8.0 |
+| `Currency` | currencies | search, show | 1.8.0 |
+| `Business` | the user's businesses | search, show | 1.8.0 |
+| `RateAlert` | Rate Alert | search, show, create, update, delete | 1.8.0 |
+| `Country` | countries | search, show | 1.12.0 |
+| `WorkHours` | business hours | action `status` only | 1.12.0 |
+| `BusinessRequestTypeConfig` | limits | search, show | 1.13.0 |
+| `DepositConfirmation` | proof of deposit | search, show, create; file field `confirmationDocument` | 1.13.0 |
+| `BusinessRequestDocument` | Payment / Deposit Confirmation | search, show | 1.13.0 |
+
+No other entity is on the Cedar connector. Uploading to a file field needs Cedar MCP 1.26.0.
+
+## Actions you use
+
+| Action | Use | From |
 |---|---|---|
-| `BusinessRequest` | Transaction (any type) | search, show; actions `init`, `updateFields`, `traverse`, `cancel`, `requestPayoutConfirmation` |
-| `OnRampOffRampRequest` | Send | search, show, create |
-| `BalancePayoutRequest` | Send from Balance | search, show, create |
-| `BalanceDepositRequest` | Add to Balance | search, show, create |
-| `ReceiveRequest` | Collect | search, show, create; action `customerApproval` |
-| `BusinessInvoice` | Invoice | search, show, create |
-| `BusinessContact` | Contact | search, show, create, update (archive only); action `createWithExternalAccount` |
-| `BusinessExternalAccount` | Payout Account | search, show, create, update |
-| `BusinessBalance` | Balance | search, show |
-| `BusinessRequestTypeConfig` | limits | search, show |
-| `DepositConfirmation` | proof of deposit | search, show, create |
-| `BusinessRequestDocument` | Payment / Deposit Confirmation | search, show; action `shareUrl` |
-| `RateAlert` | Rate Alert | search, show, create, update, delete |
-| `Currency` | currencies | search, show |
-| `Country` | countries | search, show |
-| `Business` | the user's businesses | search, show |
-| `WorkHours` | business hours | action `status` only |
+| `BusinessRequest.updateFields` | answer a waiting step (approve the quote, confirm the deposit) | 1.8.0 |
+| `BusinessRequest.cancel` | Cancel Transaction | 1.8.0 |
+| `BusinessContact.createWithExternalAccount` | add a contact (and optionally its account) | 1.8.0 |
+| `BusinessRequest.init` | start a new transaction | 1.10.0 |
+| `BusinessRequest.traverse` | move on after `updateFields` | 1.10.0 |
+| `WorkHours.status` | today's business hours | 1.12.0 |
+| `BusinessRequest.requestPayoutConfirmation` | ask for the Payment Confirmation | 1.13.0 |
+| `BusinessRequestDocument.shareUrl` | a download link for a confirmation | 1.13.0 |
+| `ReceiveRequest.customerApproval` | approve a payment request as the payer | 1.13.0 |
 
 ## Searching
 
@@ -81,6 +106,12 @@ Filters for the connected business (`B` = its id):
 ## Creating, updating, actions
 
 - `crud_create {entityType, data}` returns the saved row.
+- **Never send the business in a create.** Cedar always creates it in the connected business: the
+  Send's or Collect's sender, the Add to Balance's business, the Invoice's creator, the Contact's
+  owner, your own Payout Account's business and the Rate Alert's member. Keys such as
+  `fromBusinessId`, `businessId`, `creatorBusinessId`, `ownerBusinessId` or `userBusinessRelId` are
+  ignored, so don't send them. A contact's Payout Account is created with `businessContactId`
+  instead (see `cedar-contacts`).
 - `crud_update {entityType, id, data}` changes only the keys you send.
 - `crud_action {entityType, action, id?, params?}`:
   - `id` is the row the action works on (leave it out for `WorkHours.status` and
@@ -106,6 +137,26 @@ also has a type row (Send, Collect, ...): `BusinessRequest.targetId` is that row
 row's `businessRequest` is the transaction. Use the transaction id for `init`, `updateFields`,
 `traverse`, `cancel` and `requestPayoutConfirmation`; use the Collect row's id for
 `customerApproval`.
+
+## Attaching a file
+
+From Cedar MCP 1.26.0, for USER and ADMIN. A tool call can't carry a file, so you open an upload
+window and send the file with a command:
+
+1. Only start if you **have the file** (the user gave it to you in this conversation, or it's on the
+   machine you run commands on) **and can run a command** such as `curl`. Otherwise don't create
+   anything for it: say the file is attached in the Cedar app, and where.
+2. Create the row the file belongs to (for example the Invoice), then
+   `create_media_file_upload_token {"entityType":"BusinessInvoice","id":<invoice id>,"fieldName":"attachments"}`.
+   The file fields are the ones in the entity table above.
+3. The result has the upload URL, the header for the token, the allowed file types, the size limit
+   (10 MB a request) and a ready `curl` command. Run it with the real file path. The token stays
+   open about 15 minutes, for up to 20 files.
+4. `get_media_file_upload_token_status {"tokenId":<tokenId>}` lists the files that arrived. Tell the
+   user the file is attached, by its name.
+
+Never show the token to the user, never put it in a URL, and don't give the user the result's
+`pageUrl`: that upload page isn't available.
 
 ## Currencies
 

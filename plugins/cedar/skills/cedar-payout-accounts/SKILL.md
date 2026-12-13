@@ -5,8 +5,8 @@ description: List, edit or archive the Cedar business's own Payout Accounts (the
 
 # Payout Accounts (the business's own)
 
-Available from Cedar MCP 1.8.0. Adding a new account needs file upload, which the Cedar connector
-doesn't offer yet. Follow the `cedar` skill first.
+Available from Cedar MCP 1.8.0. Adding a new account needs a sample invoice uploaded, from Cedar
+MCP 1.26.0. Follow the `cedar` skill first.
 
 Viewing works for every role. Editing and archiving needs the USER or ADMIN role.
 
@@ -37,12 +37,14 @@ Frozen, Closed. Only Active accounts can receive a Collect.
 
 ## Add a new account
 
-Cedar needs a sample invoice with every new bank account. If `whoami.tools` has a file upload tool,
-use it as described there. Otherwise: "Adding a Payout Account needs a sample invoice, and I can't
-upload files yet. You can add it in the Cedar app under Payout Accounts."
+Cedar needs a sample invoice with every new bank account. You can add one when the environment is
+Cedar MCP 1.26.0 or later, the user gave you the invoice file, and you can run a command
+(`references/api.md`, Attaching a file). Otherwise: "Adding a Payout Account needs a sample
+invoice, and I can't upload it from here. You can add it in the Cedar app under Payout Accounts."
 
-When it is possible: the same details and read-back as in `cedar-contacts`, with account type
-`COLLECTION`. A new account is Pending until Cedar reviews it.
+When it is possible: the same details, read-back and steps as in `cedar-contacts`, but with
+`accountType: "COLLECTION"` and **no** `businessContactId`, so the account goes on the connected
+business. A new account is Pending until Cedar reviews it.
 
 ## Critical points
 
