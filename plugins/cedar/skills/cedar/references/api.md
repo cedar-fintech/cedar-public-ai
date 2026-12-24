@@ -5,7 +5,7 @@ Instructions for you, the assistant. Nothing here is shown to the user.
 "From" is the Cedar MCP version that added the item or last changed it (`whoami.cedarMcpVersion`,
 or `ping`). On an environment that reports less, the item isn't deployed there yet: don't call it
 (see the `cedar` skill, "Cedar MCP version"). Checked against cedar-server's MCP surface at Cedar MCP
-1.30.0.
+1.36.0.
 
 ## The tools
 
@@ -46,6 +46,8 @@ no `crud_action`, so a VIEWER can't check business hours or get a share link eit
 | `BusinessRequestTypeConfig` | limits | search, show | 1.13.0 |
 | `DepositConfirmation` | proof of deposit | search, show, create; file field `confirmationDocument` | 1.13.0 |
 | `BusinessRequestDocument` | Payment / Deposit Confirmation | search, show | 1.13.0 |
+| `KycDocumentRequest` | a verification document Cedar needs (Documents page) | search, show | 1.36.0 |
+| `BusinessMember` | the business's directors and beneficial owners (name, roles, ownership) | search, show | 1.36.0 |
 
 No other entity is on the Cedar connector. Uploading to a file field needs Cedar MCP 1.26.0.
 
@@ -102,6 +104,7 @@ Filters for the connected business (`B` = its id):
 | `BusinessInvoice` | `creatorBusiness.id = B` |
 | `RateAlert` | `userBusinessRel.id = <membership id from whoami>` |
 | `DepositConfirmation`, `BusinessRequestDocument` | `businessRequest.id = <transaction>` |
+| `KycDocumentRequest`, `BusinessMember` | `business.id = B` |
 
 ## Creating, updating, actions
 
@@ -229,3 +232,21 @@ add:
 - Collect: `message`, `deeplink.linkUrl` (the payment link)
 
 Statuses: see `statuses.md`.
+
+## Verification documents: fields you need
+
+From Cedar MCP 1.36.0, read only (the `cedar-documents` skill).
+
+`KycDocumentRequest` (search/show), one row per document Cedar asks for, in every status:
+- `type`, `subType`, `isRequired`, `status`, `dueDate`
+- `targetType` (`Business` or `BusinessMember`), `targetId`, `targetInfo.displayName`: who the
+  document is for
+- `kycDocument`: null until a document is uploaded, else `kycStatus`, `kycStatusReasonType`,
+  `kycStatusReason`, `kycExpire`
+
+`BusinessMember` (search/show): `firstName`, `middleName`, `lastName`, `roles` (`DIRECTOR`,
+`BENEFICIAL_OWNER`), `ownershipPercentage`, plus the member's personal details as the app holds them.
+A request with `targetType` `BusinessMember` is for the member whose `id` is its `targetId`.
+
+`kycDocument.attachments` lists the uploaded files by name, with no download link. Uploading stays in
+the Cedar app.

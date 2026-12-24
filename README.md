@@ -108,9 +108,10 @@ On Windows, download `scripts/install.ps1` and run `.\install.ps1 -SkillsDir <fo
 | `cedar-rate-alerts` | "Tell me when USD/NGN goes above 1,600", list, pause or delete Rate Alerts |
 | `cedar-contacts` | List, add or archive Contacts and see their Payout Accounts |
 | `cedar-payout-accounts` | List, edit or archive your own Payout Accounts |
+| `cedar-documents` | "What documents are missing?", "Is my passport approved?", "Why was my proof of address rejected?" |
 
-Some things stay in the Cedar app: signing in and security, business verification and documents,
-team members, and creating or switching a business. Attaching a file (the invoice for a new Send or
+Some things stay in the Cedar app: signing in and security, uploading verification documents (the
+assistant can tell you which are missing and why), team members, and creating or switching a business. Attaching a file (the invoice for a new Send or
 Collect, the sample invoice for a new bank account, a receipt as proof of deposit) works only when
 your assistant can read the file and run commands, such as Claude Code; otherwise you attach it in
 the app. The assistant tells you when you need the app.

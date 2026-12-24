@@ -121,6 +121,75 @@ invoice (value → label):
 
 "Other" needs a short reason, 20 characters or less.
 
+## Verification documents
+
+From Cedar MCP 1.36.0 (the `cedar-documents` skill). The app's page is **Documents**.
+
+| In the API (never shown) | Say this |
+|---|---|
+| KycDocumentRequest | a **document** Cedar needs (a document request) |
+| BusinessMember | a **director** or **beneficial owner**, by name |
+| `DIRECTOR`, `BENEFICIAL_OWNER` | **Director**, **Beneficial Owner** |
+
+Document request status:
+
+| `status` | Say |
+|---|---|
+| `NEW` | **Missing** |
+| `PENDING_REVIEW` | **Submitted** |
+| `ACTION_NEEDED` | **Action Needed** |
+| `APPROVED` | **Approved** |
+| `REJECTED` | **Rejected** |
+| `EXPIRED` | **Expired** |
+
+Document types:
+
+| `type` | Say |
+|---|---|
+| `LEGAL_FORMATION_DOCUMENTS` | Certificate of Incorporation |
+| `PROOF_OF_COMPANY_ADDRESS` | Proof Of Company Address |
+| `PASSPORT_OF_BENEFICIAL_OWNERS` | National ID / Passport |
+| `MEMORANDUM_AND_ARTICLES_OF_ASSOCIATION` | Memorandum of Association |
+| `SHAREHOLDING_CHART` | Shareholding Chart |
+| `SOURCE_OF_FUNDS` | Source Of Funds |
+| `BUSINESS_LICENSES_AND_PERMITS` | Business Licenses And Permits |
+| `PROOF_OF_ADDRESS` | Proof Of Address |
+| `CORPORATE_CHARTER_AND_BYLAWS` | Corporate Charter And Bylaws |
+| `DIRECTORS_CAC` | Directors CAC |
+| `DRIVERS_LICENSE_PASSPORT` | Driver's License / Passport |
+| `NATIONAL_ID` | National ID |
+| `SELFIE` | Selfie |
+| `SELFIE_VIDEO` | Selfie Video |
+| `INVOICE_SAMPLE` | Invoice Sample |
+| `SERVICE_AGREEMENT_BILL_OF_LADING` | Service Agreement / Bill of Lading |
+| `DIRECTORS_RESOLUTION` | Directors Resolution |
+| `MEETING_NOTES` | Meeting Notes |
+| `OFFICE_SPACE_PHOTOS` | Office Space Photos |
+| `RISK_ASSESSMENT` | Risk Assessment |
+| `AIPRISE_REPORT` | Company Report |
+| `PERIODIC_REVIEW` | Periodic Review |
+| `RFI` | Request For Information |
+| `SUPPORTING_DOCUMENTS` | Supporting Documents |
+| `OTHER` | Other (use `subType` if set) |
+
+## Why a document was sent back
+
+The reason (`kycStatusReasonType`) and what to upload instead, as the app shows them. For `OTHER`,
+the document's `kycStatusReason` says it.
+
+| `kycStatusReasonType` | Reason | What to upload instead |
+|---|---|---|
+| `BLACK_AND_WHITE_COPY` | The document is a black and white copy. | Please upload a clear colour copy of the original document. |
+| `INCOMPLETE` | The document is incomplete or cropped. | Please upload the full document: all pages, all four corners visible. |
+| `NAME_MISMATCH` | The name on the document doesn't match. | Please upload a document showing the exact legal name. |
+| `NAME_MISSING` | The document doesn't show the name. | Please upload a document from the last three months showing the legal name and address. |
+| `OUTDATED` | The document is outdated. | Please upload a utility bill, bank statement or lease agreement from the last three months showing the legal name and address. |
+| `DOCUMENT_EXPIRED` | The document has expired. | Please upload a valid, unexpired document. |
+| `NOT_DATED` | The document is not dated. | Please upload a signed copy showing the date of signing. |
+| `NOT_SIGNED` | The document is not signed. | Please upload a copy signed by an authorised signatory. |
+| `NO_OPERATIONAL_ACTIVITY` | The document doesn't show operational activity. | Please upload a bank statement showing transactions from the last three months. |
+| `OTHER` | `kycStatusReason`, in plain sentences | |
+
 ## Identifiers
 
 - Never show internal ids, entity names or field names.

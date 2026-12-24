@@ -1,6 +1,6 @@
 ---
 name: cedar
-description: Core rules for working with a user's Cedar business through the Cedar connector (MCP). Use whenever the Cedar tools (whoami, crud_search, crud_action, get_quote, ...) are available or the user mentions Cedar, their Cedar transactions, balance, contacts, payout accounts, quotes or rate alerts. Load it before any other Cedar skill; it sets who the user is, which business to work on, the app's names, how to confirm money moves and how to explain errors.
+description: Core rules for working with a user's Cedar business through the Cedar connector (MCP). Use whenever the Cedar tools (whoami, crud_search, crud_action, get_quote, ...) are available or the user mentions Cedar, their Cedar transactions, balance, contacts, payout accounts, quotes, rate alerts or verification documents. Load it before any other Cedar skill; it sets who the user is, which business to work on, the app's names, how to confirm money moves and how to explain errors.
 ---
 
 # Cedar (core)
@@ -146,7 +146,8 @@ Dates are epoch milliseconds. Show them as dates in the user's terms ("yesterday
 Say so plainly and name the place in the app:
 
 - signing in, security and two-factor settings
-- business verification and documents
+- uploading business verification documents (from Cedar MCP 1.36.0 you can say what's missing and
+  why: `cedar-documents`)
 - personal ID verification
 - team members and roles
 - creating or switching a business
@@ -174,6 +175,7 @@ Say so plainly and name the place in the app:
 | Rate Alerts | `cedar-rate-alerts` |
 | Contacts and their Payout Accounts | `cedar-contacts` |
 | the business's own Payout Accounts | `cedar-payout-accounts` |
+| which verification documents are missing, approved or sent back, and why | `cedar-documents` |
 
 ## References
 
